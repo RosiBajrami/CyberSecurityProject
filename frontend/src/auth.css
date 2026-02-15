@@ -1,0 +1,246 @@
+:root{
+  --bg:#070F2B;
+  --panel:#1B1A55;
+  --accent:#535C91;
+  --accent2:#9290C3;
+  --text:#E8EAFF;
+  --muted:rgba(232,234,255,0.70);
+}
+
+/* full page */
+.authPage{
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding: 0; 
+  background:
+    radial-gradient(1200px 600px at 20% 30%, rgba(146,144,195,0.22), transparent 60%),
+    radial-gradient(900px 500px at 80% 70%, rgba(83,92,145,0.22), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family: Inter, system-ui, Arial, sans-serif;
+}
+
+/* card wrapper with glow border */
+.authCard{
+  width:min(980px, 94vw);
+  height: min(520px, 86vh);
+  position:relative;
+  border-radius:26px;
+  overflow:hidden;
+  box-shadow:
+    0 20px 70px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(255,255,255,0.06) inset;
+}
+
+.authCard::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: linear-gradient(135deg, rgba(146,144,195,0.9), rgba(83,92,145,0.75), rgba(146,144,195,0.9));
+  filter: blur(10px);
+  opacity:0.55;
+  z-index:0;
+}
+
+.authCardInner{
+  position:absolute;
+  inset:0;
+  margin:2px;
+  border-radius:24px;
+  background: rgba(7,15,43,0.85);
+  z-index:1;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* diagonal panels */
+.side{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:42px;
+}
+
+.sideWelcome{
+  background: linear-gradient(135deg, rgba(83,92,145,0.32), rgba(146,144,195,0.12));
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.authCardInner.isRegister .sideWelcome{
+  border-right: none;
+  border-left: 1px solid rgba(255,255,255,0.08);
+}
+
+
+
+.welcomeText{
+  text-align:center;
+}
+
+.welcomeText h1{
+  margin:0;
+  letter-spacing:2px;
+  font-size:52px;
+  font-weight:800;
+}
+
+.welcomeText p{
+  margin-top:10px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* form panel */
+.sideForm{
+  background: rgba(27,26,85,0.35);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.formBox{
+  width:min(360px, 100%);
+  margin-inline:auto;
+}
+
+.formTitle{
+  font-size:36px;
+  font-weight:800;
+  margin:0 0 18px 0;
+}
+
+.field{
+  margin-top:16px;
+}
+
+.label{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:8px;
+  display:block;
+}
+
+.inputWrap{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.10);
+  background: rgba(7,15,43,0.45);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.15) inset;
+}
+
+.inputWrap:focus-within{
+  border-color: rgba(146,144,195,0.55);
+  box-shadow: 0 0 0 4px rgba(146,144,195,0.12);
+}
+
+.icon{
+  width:18px;
+  height:18px;
+  opacity:0.85;
+  flex:0 0 auto;
+}
+
+.input{
+  width:100%;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:var(--text);
+  font-size:14px;
+}
+
+.btnPrimary{
+  width:100%;
+  margin-top:18px;
+  border:none;
+  cursor:pointer;
+  padding:12px 14px;
+  border-radius:999px;
+  color:var(--text);
+  font-weight:700;
+  background: linear-gradient(135deg, rgba(83,92,145,0.95), rgba(146,144,195,0.85));
+  box-shadow: 0 10px 30px rgba(83,92,145,0.25);
+}
+
+.btnPrimary:disabled{
+  opacity:0.65;
+  cursor:not-allowed;
+}
+
+.switchRow{
+  margin-top:14px;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.linkBtn{
+  background:none;
+  border:none;
+  color: var(--accent2);
+  cursor:pointer;
+  font-weight:700;
+}
+
+.errorBox{
+  margin-top:12px;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,120,120,0.35);
+  background: rgba(255,80,80,0.08);
+  color: rgba(255,200,200,0.92);
+  font-size:13px;
+}
+
+/* animation */
+.authCardInner{
+  transition: transform 500ms ease;
+}
+
+
+.authCardInner.isLogin{
+  grid-template-columns: 1fr 1fr;
+}
+
+.authCardInner.isRegister{
+  grid-template-columns: 1fr 1fr;
+}
+
+/* swap sides using order */
+.authCardInner.isLogin .sideWelcome{ order: 1; }
+.authCardInner.isLogin .sideForm{ order: 2; }
+
+.authCardInner.isRegister .sideWelcome{ order: 2; }
+.authCardInner.isRegister .sideForm{ order: 1; }
+
+/* nice fade/slide for form */
+.sideForm .formBox{
+  transition: transform 500ms ease, opacity 500ms ease;
+}
+
+.authCardInner.isLogin .sideForm .formBox{
+  transform: translateX(0px);
+  opacity: 1;
+}
+
+.authCardInner.isRegister .sideForm .formBox{
+  transform: translateX(0px);
+  opacity: 1;
+}
+
+/* small pop on switch */
+.linkBtn{
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+.linkBtn:hover{ transform: translateY(-1px); opacity: 0.95; }
+

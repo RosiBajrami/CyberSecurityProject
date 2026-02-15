@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String   @id @default(cuid())
+  username        String   @unique
+  email           String   @unique
+  password        String
+  createdAt       DateTime @default(now())
+  files           File[]
+
+  twoFAEnabled    Boolean  @default(false)
+  twoFASecret     String?  // base32
+  backupCodesHash String?  // JSON string of hashed codes
+}
+
+
+model File {
+  id           String   @id @default(cuid())
+  ownerId      String
+  owner        User     @relation(fields: [ownerId], references: [id])
+  originalName String
+  storedName   String
+  nonceB64     String
+  mimeType     String?
+  sizeBytes    Int
+  shareToken   String   @unique
+  expiresAt    DateTime
+  usedOnce     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  roomId    String
+  fromId    String
+  fromName  String
+  nonceB64  String
+  cipherB64 String
+  time      DateTime
+  createdAt DateTime @default(now())
+}
+

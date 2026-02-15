@@ -1,0 +1,9 @@
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #070F2B;
+}
+
+body {
+  overflow: hidden; /* chat page handles scroll inside */
+}
